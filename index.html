@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ortak Yıldız | Futbol Hafıza Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="bgMusic" src="assets/bg-music.mp3" loop></audio>
+    <audio id="correctSound" src="assets/correct.mp3"></audio>
+    <audio id="wrongSound" src="assets/wrong.mp3"></audio>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="container">
+        <div id="welcomeScreen" class="screen active">
+            <h1>Ortak Yıldız ⚽</h1>
+            <p>İki takımda da forma giymiş efsane oyuncuyu bulabilir misin?</p>
+            
+            <div class="rules">
+                <h3>Kurallar:</h3>
+                <ul>
+                    <li>Her doğru cevap 10 puan kazandırır.</li>
+                    <li>Toplam 60 saniyen var.</li>
+                    <li>İsimleri yazarken listeden seçmeye dikkat et.</li>
+                </ul>
+            </div>
+
+            <input type="text" id="usernameInput" placeholder="Adınızı girin">
+            <button id="startBtn" class="btn" disabled>Veriler Yükleniyor...</button>
+        </div>
+
+        <div id="gameScreen" class="screen">
+            <div class="top-bar">
+                <div class="user-info">Oyuncu: <span id="displayUsername"></span></div>
+                <div class="stats">
+                    <span class="score-badge high-score">Rekor: <span id="highScoreValue">0</span></span>
+                    <span class="score-badge">Skor: <span id="scoreValue">0</span></span>
+                    <span class="timer-badge">Süre: <span id="timerValue">60</span>s</span>
+                </div>
+            </div>
+
+            <div id="countdownArea" class="hidden">
+                <h2 id="countdownText">3</h2>
+            </div>
+
+            <div id="matchupArea" class="hidden">
+                <div class="teams-container">
+                    <div class="team">
+                        <img id="team1Logo" src="assets/placeholder.png" alt="Takım 1">
+                        <h3 id="team1Name">Takım 1</h3>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="team">
+                        <img id="team2Logo" src="assets/placeholder.png" alt="Takım 2">
+                        <h3 id="team2Name">Takım 2</h3>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <input type="text" id="playerInput" placeholder="Oyuncu ismini yazmaya başla..." autocomplete="off">
+                    <ul id="suggestionsList" class="hidden"></ul>
+                </div>
+                <div id="feedbackText"></div>
+            </div>
+        </div>
+
+        <div id="resultScreen" class="screen">
+            <h2>Süre Doldu! ⏱️</h2>
+            <p>Tebrikler <span id="resultUsername"></span>!</p>
+            <p class="final-score">Skorun: <span id="finalScore"></span></p>
+            <p id="newRecordText" class="hidden" style="color: #f1c40f; font-weight: bold; margin-bottom: 15px;">🎉 YENİ REKOR! 🎉</p>
+            <button id="restartBtn" class="btn">Tekrar Oyna</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
