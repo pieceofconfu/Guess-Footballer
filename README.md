@@ -1,59 +1,56 @@
 # Ortak Yıldız — Guess Footballer ⚽
 
-**Ortak Yıldız (Guess Footballer)**, ekranda rastgele eşleştirilen iki futbol kulübünde birden forma giymiş oyuncuları **60 saniye** içinde tahmin etmeye dayanan, tarayıcı tabanlı bir Türkçe futbol hafıza oyunudur.
+**Ortak Yıldız (Guess Footballer)** is a browser-based Turkish football trivia game where players have **60 seconds** to name footballers who have played for both randomly paired Süper Lig clubs.
 
 ---
 
-## Oyun Özellikleri ve Kurallar
+## Gameplay & Features
 
-- **Hedef:** Ekranda gösterilen iki kulüpte de oynamış ortak bir futbolcuyu bulmak.
-- **Süre ve Puanlama:** Toplam **60 saniye** süre vardır; her doğru tahmin **+10 puan** kazandırır.
-- **Otomatik Tamamlama:** Oyuncu ismi yazılırken öneri listesi (`#suggestionsList`) açılarak yazım hatası olmadan seçim yapılmasını sağlar.
-- **Görsel ve İşitsel Geri Bildirim:**
-  - Arka plan müziği (`bg-music.mp3`), doğru/yanlış cevap ses efektleri (`correct.mp3`, `wrong.mp3`).
-  - Yanlış tahminlerde titreme animasyonu (`.shake`), yeni rekor ve kutlamalar için konfeti tuvali (`#confettiCanvas`).
-  - Oyuncu adı, anlık skor, rekor takibi ve 3-2-1 başlangıç geri sayımı.
-- **Mobil Uyumlu Tasarım:** Koyu tema ve `480px` altı ekranlar için duyarlı (responsive) yerleşim.
+- **Objective:** Identify a player who has worn the shirt of both clubs displayed on screen.
+- **Timer & Scoring:** **60-second** countdown; each valid match awards **+10 points**.
+- **Autocomplete Suggestions:** Live suggestion dropdown (`#suggestionsList`) helps players pick exact names without spelling errors.
+- **Visual & Audio Feedback:**
+  - Background soundtrack (`bg-music.mp3`) plus correct/wrong sound effects (`correct.mp3`, `wrong.mp3`).
+  - Shake animation (`.shake`) on wrong guesses and confetti canvas (`#confettiCanvas`) for celebrations and new high scores.
+  - Player name entry, live score & high-score tracking, and a 3-2-1 start countdown.
+- **Responsive Layout:** Dark theme with responsive rules down to `< 480px` mobile screens.
 
 ---
 
-## Depo Yapısı
+## Repository Structure
 
-| Dosya / Klasör | Açıklama |
+| File / Folder | Description |
 | :--- | :--- |
-| `index.html` | Karşılama ekranı, oyun alanı, sonuç ekranı, ses oynatıcılar ve konfeti katmanını içeren ana HTML sayfası. |
-| `style.css` | Koyu tema renk paleti, `Poppins` tipografi, kart düzeni, öneri listesi, animasyonlar ve mobil stiller. |
-| `data.json` | 15 Süper Lig kulübü ve bu kulüplerin en az ikisinde forma giymiş 25 futbolcuyu içeren JSON veri seti. |
-| `assets/` | 19 kulüp logosu (`.png`) ve 3 ses dosyası (`bg-music.mp3`, `correct.mp3`, `wrong.mp3`). |
+| `index.html` | Main HTML page containing the welcome screen, game board, results view, audio elements, and confetti canvas. |
+| `style.css` | Dark palette, `Poppins` typography, card layout, autocomplete list styling, keyframe animations, and mobile media queries. |
+| `data.json` | JSON dataset containing 15 Süper Lig clubs and 25 footballers who played for at least two of them. |
+| `assets/` | 19 club crest images (`.png`) and 3 audio files (`bg-music.mp3`, `correct.mp3`, `wrong.mp3`). |
 
 ---
 
-## Veri Seti (`data.json`)
+## Dataset (`data.json`)
 
-- **Takımlar (15):** Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Başakşehir, Bursaspor, Konyaspor, Sivasspor, Antalyaspor, Kasımpaşa, Ankaragücü, Kayserispor, Göztepe, Adana Demirspor, Gençlerbirliği.
-- **Oyuncular (25):** Burak Yılmaz, Caner Erkin, Mehmet Topal, Sergen Yalçın, Emre Belözoğlu, Mert Günok, Umut Bulut, Serdar Gürler, Şener Özbayraklı, Tolga Ciğerci, Yusuf Erdoğan, Ozan Tufan, Volkan Şen, Hasan Ali Kaldırım, Aatif Chahechouhe, Salih Uçan, Emre Akbaba, Adem Büyük, Soner Aydoğdu, Serdar Aziz, Tümer Metin, Gökhan Gönül, Egemen Korkmaz, Tolgay Arslan, Jeremain Lens.
+- **Clubs (15):** Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Başakşehir, Bursaspor, Konyaspor, Sivasspor, Antalyaspor, Kasımpaşa, Ankaragücü, Kayserispor, Göztepe, Adana Demirspor, Gençlerbirliği.
+- **Players (25):** Burak Yılmaz, Caner Erkin, Mehmet Topal, Sergen Yalçın, Emre Belözoğlu, Mert Günok, Umut Bulut, Serdar Gürler, Şener Özbayraklı, Tolga Ciğerci, Yusuf Erdoğan, Ozan Tufan, Volkan Şen, Hasan Ali Kaldırım, Aatif Chahechouhe, Salih Uçan, Emre Akbaba, Adem Büyük, Soner Aydoğdu, Serdar Aziz, Tümer Metin, Gökhan Gönül, Egemen Korkmaz, Tolgay Arslan, Jeremain Lens.
 
-Yeni oyuncu veya takım eklemek için `data.json` içindeki `teams` ve `players` dizilerini güncellemeniz ve ilgili kulüp logosunu `assets/` klasörüne yerleştirmeniz yeterlidir.
+To expand the dataset, add entries to the `teams` and `players` arrays in `data.json` and place the corresponding club crest `.png` in `assets/`.
 
 ---
 
-## Yerel Ortamda Çalıştırma
+## Running Locally
 
-Tarayıcıların güvenlik politikası (CORS) nedeniyle `data.json` dosyası doğrudan `file://` üzerinden okunamayabilir. Projeyi yerel bir HTTP sunucusuyla çalıştırın:
+Because browsers restrict `fetch()` requests to local JSON files over `file://` (CORS), serve the folder via a local HTTP server:
 
 ```bash
-# Python 3 ile
 python -m http.server 8000
 ```
 
-Ardından tarayıcıdan `http://localhost:8000` adresini açın. (Alternatif olarak VS Code **Live Server** eklentisi kullanılabilir.)
+Then open `http://localhost:8000` in your browser (or use the VS Code **Live Server** extension).
 
 ---
 
-## Mevcut Durum ve Bilinen Eksikler
+## Current Status & Known Gaps
 
-Depo incelemesinde fark edilen ve oyunun tam çalışması için tamamlanması gereken noktalar şunlardır:
-
-- **`app.js` dosyası depoda bulunmamaktadır:** `index.html` 79. satırda `<script src="app.js"></script>` dosyasını çağırmaktadır. `app.js` eklenmeden sayfa açıldığında başlatma butonu `"Veriler Yükleniyor..."` durumunda devre dışı kalacaktır.
-- **`assets/placeholder.png` dosyası eksiktir:** `index.html` içinde takım logoları için başlangıç görseli olarak `assets/placeholder.png` tanımlıdır ancak `assets/` klasöründe yer almamaktadır.
-- **Kullanılmayan kulüp logoları:** `assets/` klasöründe `barcelona.png`, `realmadrid.png`, `atleticomadrid.png` ve `gaziantep.png` görselleri bulunmaktadır; bu kulüpler henüz `data.json` listesine dahil edilmemiştir.
+- **Missing `app.js`:** `index.html` (line 79) references `<script src="app.js"></script>`, which is not yet present in this repository; without it, the start button stays disabled in its loading state.
+- **Missing `assets/placeholder.png`:** Referenced as the initial crest image in `index.html` but not yet added to `assets/`.
+- **Unused club crests:** `assets/` already includes `barcelona.png`, `realmadrid.png`, `atleticomadrid.png`, and `gaziantep.png`, which are ready to be wired into `data.json`.
